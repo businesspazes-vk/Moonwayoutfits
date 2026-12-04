@@ -7,7 +7,7 @@
   <!-- Google Fonts matching MoonWay OutFits Royal Display & Calligraphy -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Lobster&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Berkshire+Swash&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Lobster&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -38,7 +38,7 @@
     .app-container {
       position: relative;
       width: 100%;
-      max-width: 430px;
+      max-width: 480px;
       min-height: 100vh;
       background: radial-gradient(circle at 50% 25%, #2b0416 0%, #210210 60%, #1d010e 100%);
       overflow-x: hidden;
@@ -46,7 +46,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 26px 18px 34px;
+      padding: 0 0 34px;
       box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7);
     }
 
@@ -58,8 +58,8 @@
       flex-direction: column;
       align-items: center;
       flex: 1;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 6px;
     }
 
     /* Brand Logo & Ornate Gold Typography */
@@ -70,20 +70,20 @@
       text-align: center;
       text-decoration: none;
       width: 100%;
-      margin-top: 0;
+      margin-top: 22px;
     }
 
     .brand-hero-image-box {
       position: relative;
       width: 100%;
-      max-width: 394px;
-      min-height: 295px;
+      max-width: 100%;
+      min-height: 325px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: -4px auto 4px;
-      border-radius: 16px;
+      margin: 0;
+      border-radius: 0;
       overflow: hidden;
       cursor: pointer;
     }
@@ -91,23 +91,29 @@
     .brand-hero-image-box img {
       width: 100%;
       height: 100%;
-      max-height: 330px;
+      max-height: 350px;
       display: block;
-      object-fit: contain;
+      object-fit: cover;
       mix-blend-mode: screen;
     }
 
     .photo-slot-hint {
       width: 100%;
-      height: 295px;
-      border: none;
-      border-radius: 16px;
+      height: 325px;
+      border: 2.5px dashed rgba(244, 200, 115, 0.55);
+      border-radius: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       color: transparent;
       font-size: 0;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .photo-slot-hint:hover {
+      border-color: #f4c873;
+      background: rgba(244, 200, 115, 0.05);
     }
 
     .brand-logo-svg {
@@ -142,10 +148,10 @@
     .grid-buttons {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px 8px;
+      gap: 18px 8px;
       width: 100%;
       max-width: 392px;
-      margin: 18px 0 8px;
+      margin: 4px 0 12px;
       justify-items: center;
       align-items: start;
     }
@@ -209,21 +215,24 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      margin-top: 6px;
+      margin-top: auto;
       margin-bottom: 4px;
     }
 
-    .thankyou-text {
-      font-family: 'Lobster', 'Berkshire Swash', cursive;
-      font-weight: 400;
-      font-size: clamp(60px, 15.5vw, 72px);
-      line-height: 1.04;
-      letter-spacing: 0.5px;
-      background: linear-gradient(180deg, #fff1ba 0%, #f5c362 52%, #d18e2b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      padding: 0 12px;
-      margin-bottom: 10px;
+    .thankyou-script-wrap {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .thankyou-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
     }
 
     .stars-wrapper {
@@ -235,13 +244,14 @@
 
     .stars-row {
       display: flex;
-      gap: 11px;
+      gap: 12px;
       cursor: pointer;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
     }
 
     .star-icon {
-      width: 35px;
-      height: 35px;
+      width: 34px;
+      height: 34px;
       transition: transform 0.2s ease;
     }
 
@@ -270,9 +280,9 @@
       <!-- Brand Celestial MW Emblem Logo & Title -->
       <div class="brand-header" id="brandHeaderLink">
         <input type="file" id="heroPhotoInput" accept="image/*" style="display: none;" />
-        <div class="brand-hero-image-box" id="logoContainer">
+        <div class="brand-hero-image-box" id="logoContainer" title="Click to choose your photo">
           <img id="uploadedHeroImg" src="" alt="Brand Photo" style="display: none;" />
-          <div id="emptyPhotoPlaceholder" class="photo-slot-hint" aria-hidden="true"></div>
+          <div id="emptyPhotoPlaceholder" class="photo-slot-hint"></div>
         </div>
       </div>
 
@@ -281,25 +291,79 @@
 
       <!-- Thank You Calligraphic Script & 5 Gold Stars -->
       <div class="thankyou-section">
-        <div class="thankyou-text">Thankyou</div>
+        <div class="thankyou-script-wrap">
+          <svg class="thankyou-svg" viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- 3D Metallic Gold Fill Gradient matching uploaded image -->
+              <linearGradient id="tyGoldBody" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff3be"/>
+                <stop offset="22%" stop-color="#fbd277"/>
+                <stop offset="55%" stop-color="#eea843"/>
+                <stop offset="85%" stop-color="#d48324"/>
+                <stop offset="100%" stop-color="#b96814"/>
+              </linearGradient>
+              <!-- Bevel Rim Highlight -->
+              <linearGradient id="tyGoldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8d6"/>
+                <stop offset="50%" stop-color="#f3b653"/>
+                <stop offset="100%" stop-color="#9e530c"/>
+              </linearGradient>
+              <!-- 3D Faceted Star Gradients -->
+              <linearGradient id="starLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffefb5"/>
+                <stop offset="100%" stop-color="#e59934"/>
+              </linearGradient>
+              <linearGradient id="starRight" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5ba57"/>
+                <stop offset="100%" stop-color="#b86614"/>
+              </linearGradient>
+            </defs>
 
-        <!-- 5 Gold Stars -->
+            <!-- Deep 3D Extrusion Shadow Layer -->
+            <text x="270" y="114"
+                  text-anchor="middle"
+                  font-family="'Great Vibes', 'Alex Brush', cursive"
+                  font-size="136"
+                  letter-spacing="1"
+                  fill="#6e3504"
+                  transform="translate(2, 4)">Thankyou</text>
+
+            <!-- Main 3D Embossed Gold Calligraphy Text -->
+            <text x="270" y="114"
+                  text-anchor="middle"
+                  font-family="'Great Vibes', 'Alex Brush', cursive"
+                  font-size="136"
+                  letter-spacing="1"
+                  fill="url(#tyGoldBody)"
+                  stroke="url(#tyGoldRim)"
+                  stroke-width="1.6"
+                  paint-order="stroke fill">Thankyou</text>
+          </svg>
+        </div>
+
+        <!-- 5 3D Beveled Gold Stars matching uploaded image -->
         <div class="stars-wrapper">
           <div class="stars-row" id="starsRow">
             <svg class="star-icon" viewBox="0 0 36 36">
-              <defs>
-                <linearGradient id="starFacetGold" x1="0" y1="0" x2="0.8" y2="1">
-                  <stop offset="0%" stop-color="#fff4bf"/>
-                  <stop offset="50%" stop-color="#f5c35e"/>
-                  <stop offset="100%" stop-color="#c78826"/>
-                </linearGradient>
-              </defs>
-              <path fill="url(#starFacetGold)" d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.1l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 8.1,32.5 10.2,21.4 2,13.6 13.2,12.2" fill="url(#starLeft)"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 18,18" fill="url(#starRight)"/>
             </svg>
-            <svg class="star-icon" viewBox="0 0 36 36"><path fill="url(#starFacetGold)" d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.1l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/></svg>
-            <svg class="star-icon" viewBox="0 0 36 36"><path fill="url(#starFacetGold)" d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.1l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/></svg>
-            <svg class="star-icon" viewBox="0 0 36 36"><path fill="url(#starFacetGold)" d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.1l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/></svg>
-            <svg class="star-icon" viewBox="0 0 36 36"><path fill="url(#starFacetGold)" d="M18 2.5l4.6 9.4 10.4 1.5-7.5 7.3 1.8 10.3L18 26.1l-9.3 4.9 1.8-10.3-7.5-7.3 10.4-1.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 36 36">
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 8.1,32.5 10.2,21.4 2,13.6 13.2,12.2" fill="url(#starLeft)"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 18,18" fill="url(#starRight)"/>
+            </svg>
+            <svg class="star-icon" viewBox="0 0 36 36">
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 8.1,32.5 10.2,21.4 2,13.6 13.2,12.2" fill="url(#starLeft)"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 18,18" fill="url(#starRight)"/>
+            </svg>
+            <svg class="star-icon" viewBox="0 0 36 36">
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 8.1,32.5 10.2,21.4 2,13.6 13.2,12.2" fill="url(#starLeft)"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 18,18" fill="url(#starRight)"/>
+            </svg>
+            <svg class="star-icon" viewBox="0 0 36 36">
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 8.1,32.5 10.2,21.4 2,13.6 13.2,12.2" fill="url(#starLeft)"/>
+              <polygon points="18,2 22.8,12.2 34,13.6 25.8,21.4 27.9,32.5 18,27.1 18,18" fill="url(#starRight)"/>
+            </svg>
           </div>
         </div>
 
