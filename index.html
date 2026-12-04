@@ -70,48 +70,81 @@
       text-align: center;
       text-decoration: none;
       width: 100%;
-      margin-top: 22px;
+      margin-top: 34px;
+      gap: 10px;
     }
 
-    .brand-hero-image-box {
+    /* Top Square Photo Slot (Reduced Width) */
+    .brand-hero-top-square {
       position: relative;
-      width: 100%;
-      max-width: 100%;
-      min-height: 325px;
+      width: 230px;
+      height: 230px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin: 0;
-      border-radius: 0;
+      border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
     }
 
-    .brand-hero-image-box img {
+    .brand-hero-top-square img {
       width: 100%;
       height: 100%;
-      max-height: 350px;
       display: block;
       object-fit: cover;
       mix-blend-mode: screen;
     }
 
-    .photo-slot-hint {
+    .photo-slot-hint-top {
       width: 100%;
-      height: 325px;
+      height: 100%;
       border: 2.5px dashed rgba(244, 200, 115, 0.55);
-      border-radius: 0;
+      border-radius: 14px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: transparent;
-      font-size: 0;
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .photo-slot-hint:hover {
+    .photo-slot-hint-top:hover {
+      border-color: #f4c873;
+      background: rgba(244, 200, 115, 0.05);
+    }
+
+    /* Bottom Wide Rectangle Photo Slot */
+    .brand-hero-bottom-rect {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      height: 95px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .brand-hero-bottom-rect img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      mix-blend-mode: screen;
+    }
+
+    .photo-slot-hint-bottom {
+      width: 100%;
+      height: 100%;
+      border: 2.5px dashed rgba(244, 200, 115, 0.55);
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .photo-slot-hint-bottom:hover {
       border-color: #f4c873;
       background: rgba(244, 200, 115, 0.05);
     }
@@ -279,10 +312,18 @@
 
       <!-- Brand Celestial MW Emblem Logo & Title -->
       <div class="brand-header" id="brandHeaderLink">
-        <input type="file" id="heroPhotoInput" accept="image/*" style="display: none;" />
-        <div class="brand-hero-image-box" id="logoContainer" title="Click to choose your photo">
-          <img id="uploadedHeroImg" src="" alt="Brand Photo" style="display: none;" />
-          <div id="emptyPhotoPlaceholder" class="photo-slot-hint"></div>
+        <!-- Top Square Photo Slot -->
+        <input type="file" id="heroPhotoTopInput" accept="image/*" style="display: none;" />
+        <div class="brand-hero-top-square" id="logoTopContainer" title="Click to choose top square photo">
+          <img id="uploadedHeroTopImg" src="" alt="Top Brand Photo" style="display: none;" />
+          <div id="emptyPhotoTopPlaceholder" class="photo-slot-hint-top"></div>
+        </div>
+
+        <!-- Bottom Rectangle Photo Slot -->
+        <input type="file" id="heroPhotoBottomInput" accept="image/*" style="display: none;" />
+        <div class="brand-hero-bottom-rect" id="logoBottomContainer" title="Click to choose bottom rectangle photo">
+          <img id="uploadedHeroBottomImg" src="" alt="Bottom Brand Photo" style="display: none;" />
+          <div id="emptyPhotoBottomPlaceholder" class="photo-slot-hint-bottom"></div>
         </div>
       </div>
 
@@ -376,10 +417,13 @@
   <!-- ================= ALL-IN-ONE CONFIGURATION (ఇక్కడ మీ వివరాలు మార్చుకోండి) ================= -->
   <script>
     const PORTAL_CONFIG = {
-      // 1. ఇక్కడ మీ ఫోటో లింక్ (URL) లేదా ఫైల్ పేరు ఇవ్వండి — ఆ ఖాళీ ప్లేస్ అంతా ఆ ఫోటో కనిపిస్తుంది
-      LOGO_URL: "https://raw.githubusercontent.com/businesspazes-vk/Moonwayoutfits/refs/heads/main/20807.png",
+      // 1. పైన ఉన్న స్క్వేర్ బాక్స్ కోసం ఫోటో లింక్ (URL)
+      LOGO_URL_TOP: "",
 
-      // 2. లోగో/పేరు మీద క్లిక్ చేస్తే ఎక్కడికి వెళ్ళాలో ఆ లింక్
+      // 2. క్రింద ఉన్న రెక్టాంగిల్ బాక్స్ కోసం ఫోటో లింక్ (URL)
+      LOGO_URL_BOTTOM: "",
+
+      // 3. లోగో/పేరు మీద క్లిక్ చేస్తే ఎక్కడికి వెళ్ళాలో ఆ లింక్
       LOGO_CLICK_LINK: "",
 
       // 3. బటన్ల లిస్ట్ (ఏదైనా ఒక బ్లాక్ కాపీ చేసి క్రింద పేస్ట్ చేస్తే కొత్త ఐకాన్ యాడ్ అవుతుంది!)
@@ -577,43 +621,57 @@
     };
 
     (function renderPortal() {
-      // Set Exact Photo Banner if valid URL provided, or allow direct photo selection into the top space
-      const heroImg = document.getElementById("uploadedHeroImg");
-      const emptySlot = document.getElementById("emptyPhotoPlaceholder");
-      const logoContainer = document.getElementById("logoContainer");
-      const photoInput = document.getElementById("heroPhotoInput");
+      // Helper to bind each split photo slot (Top Square & Bottom Rectangle)
+      function setupPhotoSlot(configUrl, imgId, placeholderId, containerId, inputId) {
+        const imgEl = document.getElementById(imgId);
+        const placeholderEl = document.getElementById(placeholderId);
+        const containerEl = document.getElementById(containerId);
+        const inputEl = document.getElementById(inputId);
 
-      function showHeroPhoto(src) {
-        if (!src || !heroImg) return;
-        heroImg.onload = () => {
-          heroImg.style.display = "block";
-          if (emptySlot) emptySlot.style.display = "none";
-        };
-        heroImg.onerror = () => {
-          heroImg.style.display = "none";
-          if (emptySlot) emptySlot.style.display = "flex";
-        };
-        heroImg.src = src;
-      }
-
-      if (PORTAL_CONFIG.LOGO_URL && PORTAL_CONFIG.LOGO_URL.trim() !== "") {
-        showHeroPhoto(PORTAL_CONFIG.LOGO_URL.trim());
-      }
-
-      if (logoContainer && photoInput) {
-        logoContainer.addEventListener("click", () => {
-          photoInput.click();
-        });
-        photoInput.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            showHeroPhoto(ev.target.result);
+        function showPhoto(src) {
+          if (!src || !imgEl) return;
+          imgEl.onload = () => {
+            imgEl.style.display = "block";
+            if (placeholderEl) placeholderEl.style.display = "none";
           };
-          reader.readAsDataURL(file);
-        });
+          imgEl.onerror = () => {
+            imgEl.style.display = "none";
+            if (placeholderEl) placeholderEl.style.display = "flex";
+          };
+          imgEl.src = src;
+        }
+
+        if (configUrl && configUrl.trim() !== "") {
+          showPhoto(configUrl.trim());
+        }
+
+        if (containerEl && inputEl) {
+          containerEl.addEventListener("click", () => inputEl.click());
+          inputEl.addEventListener("change", (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => showPhoto(ev.target.result);
+            reader.readAsDataURL(file);
+          });
+        }
       }
+
+      setupPhotoSlot(
+        PORTAL_CONFIG.LOGO_URL_TOP,
+        "uploadedHeroTopImg",
+        "emptyPhotoTopPlaceholder",
+        "logoTopContainer",
+        "heroPhotoTopInput"
+      );
+
+      setupPhotoSlot(
+        PORTAL_CONFIG.LOGO_URL_BOTTOM,
+        "uploadedHeroBottomImg",
+        "emptyPhotoBottomPlaceholder",
+        "logoBottomContainer",
+        "heroPhotoBottomInput"
+      );
 
       // Set Footer Text
       const providedEl = document.getElementById("providedByText");
